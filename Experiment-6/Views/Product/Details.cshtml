@@ -1,0 +1,182 @@
+﻿@model Experiment_6.Models.Product
+
+@{
+    Layout = null;
+    ViewBag.Title = "Product Details";
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+
+    <title>Product Details</title>
+
+    <style>
+
+        body {
+            font-family: Arial;
+            background: #f2f2f2;
+            margin: 0;
+            font-size: 13px;
+        }
+
+        .box {
+            width: 70%;
+            margin: 20px auto;
+            background: white;
+            padding: 18px;
+            border-radius: 8px;
+            box-shadow: 0 2px 6px #bbb;
+        }
+
+        h1 {
+            text-align: center;
+            color: #222;
+            font-size: 22px;
+            margin: 5px 0 15px 0;
+        }
+
+        .product {
+            text-align: center;
+        }
+
+            .product img {
+                width: 140px;
+                height: 105px;
+                object-fit: cover;
+                border-radius: 6px;
+            }
+
+            .product h2 {
+                font-size: 19px;
+                margin: 8px 0 4px 0;
+            }
+
+        .price {
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+        .info {
+            margin-top: 15px;
+            padding: 10px 15px;
+            background: #f5f5f5;
+            border-radius: 6px;
+        }
+
+            .info p {
+                font-size: 13px;
+                margin: 5px 0;
+            }
+
+        .about {
+            margin-top: 15px;
+        }
+
+            .about h2 {
+                font-size: 17px;
+                margin-bottom: 6px;
+            }
+
+            .about p {
+                font-size: 13px;
+                line-height: 1.4;
+                text-align: justify;
+                color: #555;
+                margin: 6px 0;
+            }
+
+        .button {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 7px 12px;
+            background: #222;
+            color: white;
+            text-decoration: none;
+            border-radius: 4px;
+            font-size: 12px;
+        }
+
+            .button:hover {
+                background: #555;
+            }
+    </style>
+
+</head>
+
+<body>
+
+    <div class="box">
+
+        <h1>Product Details</h1>
+
+        <div class="product">
+
+            <img src="@Model.ImageUrl"
+                 alt="@Model.ProductName" />
+
+            <h2>@Model.ProductName</h2>
+
+            <div class="price">
+                ₹ @Model.Price
+            </div>
+
+        </div>
+
+
+        <div class="info">
+
+            <p>
+                <b>Product ID:</b> @Model.ProductId
+            </p>
+
+            <p>
+                <b>Category:</b> @Model.Category
+            </p>
+
+            <p>
+                <b>Available Quantity:</b> @Model.Quantity
+            </p>
+
+            <p>
+                <b>Description:</b> @Model.Description
+            </p>
+
+        </div>
+
+
+        <div class="about">
+
+            <h2>About This Product</h2>
+
+            <p>
+                @Model.ProductName is a high-quality product designed for
+                everyday use. It provides good performance, reliability and
+                convenience to users. The product has a simple and attractive
+                design that makes it easy to use.
+            </p>
+
+            <p>
+                It is suitable for both personal and professional requirements.
+                The product offers a good combination of quality, functionality
+                and value. With proper care, it can provide reliable performance
+                and long-lasting usage.
+            </p>
+
+        </div>
+
+
+        <div style="text-align:center;">
+
+            <a class="button"
+               href="@Url.Action("Index", "Product")">
+                ← Back to Product Catalog
+            </a>
+
+        </div>
+
+    </div>
+
+</body>
+</html>
